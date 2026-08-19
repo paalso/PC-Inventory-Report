@@ -1,0 +1,8 @@
+@echo off
+
+set SCRIPT_DIR=%~dp0
+
+powershell.exe -NoProfile -ExecutionPolicy Bypass ^
+ -File "%SCRIPT_DIR%inventory.ps1"
+
+pause
