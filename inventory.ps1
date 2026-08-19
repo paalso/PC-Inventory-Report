@@ -1,4 +1,4 @@
-# ============================================================
+﻿# ============================================================
 # EQUIPMENT INVENTORY REPORT
 # ============================================================
 
@@ -9,7 +9,19 @@ $ErrorActionPreference = "SilentlyContinue"
 # ============================================================
 
 $ProgramName    = "Equipment Inventory Report"
-$ProgramVersion = "1.0.0"
+$ProgramVersion = "1.0.1"
+
+# ============================================================
+# CONSOLE ENCODING
+# ============================================================
+
+# Устанавливаем кодовую страницу консоли в UTF-8 (65001)
+[Console]::InputEncoding  = [System.Text.Encoding]::UTF8
+[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+$OutputEncoding           = [System.Text.Encoding]::UTF8
+
+# Принудительно переключаем кодировку вывода Windows-консоли (chcp 65001)
+$null = chcp 65001
 
 # ============================================================
 # START
@@ -24,31 +36,16 @@ Write-Host " Version: $ProgramVersion" -ForegroundColor Cyan
 Write-Host "============================================================" -ForegroundColor Cyan
 Write-Host ""
 
-Write-Host "Report generating..." -ForegroundColor Yellow
-Write-Host "Please wait..." -ForegroundColor DarkGray
-Write-Host ""
-
-# ============================================================
-# ADDITIONAL INFORMATION
-# ============================================================
-
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host " ADDITIONAL INFORMATION" -ForegroundColor Cyan
-Write-Host "============================================================" -ForegroundColor Cyan
-Write-Host ""
-
-$ResponsiblePerson = Read-Host "Responsible person (Full Name)"
-$ResponsiblePhone  = Read-Host "Phone"
-$UnitName          = Read-Host "Unit / Department"
-$Location          = Read-Host "Location"
-$InventoryNumber   = Read-Host "Inventory number"
-$ExtraSoftware     = Read-Host "Additional software"
-$Notes             = Read-Host "Notes"
+$ResponsiblePerson = Read-Host "Відповідальна особа (звання, ПІБ)"
+$ResponsiblePhone  = Read-Host "Телефон"
+$UnitName          = Read-Host "Підрозділ / Відділ"
+$Location          = Read-Host "Місцезнаходження"
+$InventoryNumber   = Read-Host "Інвентарний номер"
+$ExtraSoftware     = Read-Host "Додаткове програмне забезпечення (якщо є)"
+$Notes             = Read-Host "Примітки (якщо є)"
 
 Write-Host ""
-Write-Host "Information collected." -ForegroundColor Green
-Write-Host ""
-Write-Host "Starting hardware inventory..." -ForegroundColor Yellow
+Write-Host "Запуск інвентаризації обладнання..." -ForegroundColor Yellow
 Write-Host ""
 
 # ============================================================
